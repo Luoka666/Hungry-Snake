@@ -7,20 +7,26 @@ typedef struct {
 	int x;
 	int y;
 }S;
-int length = 1;
+int length = 0;
+S snake_body[100];
+//遍历输出
+void traverse(char area_arr[][edgeX]) {
+	for (int i = 0; i < edgeY; i++) {
+		for (int j = 0; j < edgeX; j++) {
+			printf("%c", area_arr[i][j]);
+		}
+		printf("\n");
+	}
+}
 //蛇体
 void body(char area_arr[][edgeX]) {
-	for (int k = 1; k < edgeY - 1;k++) {
-		Sleep(500);
-		system("cls");
-		area_arr[k][k] = 'O';
-		for (int i = 0; i < edgeY; i++) {
-			for (int j = 0; j < edgeX; j++) {
-				printf("%c", area_arr[i][j]);
-			}
-			printf("\n");
-		}
-	}
+	//初始位置
+	snake_body[0].x = 10;
+	snake_body[0].y = 20;
+	area_arr[snake_body[0].x][snake_body[0].y] = 'O';
+	system("cls");
+	traverse(area_arr);
+
 }
 void area() {
 	char area_arr[edgeY][edgeX] = {0};
@@ -51,7 +57,7 @@ void area() {
 	body(area_arr);
 }
 int main(){
-
+	
 	area();
 	
 	return 0;
