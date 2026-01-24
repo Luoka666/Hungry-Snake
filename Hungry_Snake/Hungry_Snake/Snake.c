@@ -16,6 +16,21 @@ typedef struct {
 int length = 0;
 S snake_body[100];
 P past_site;
+void gotoxy(int x, int y) {
+	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); // 获取标准输出句柄
+	COORD coord;
+	coord.X = x;
+	coord.Y = y;
+	SetConsoleCursorPosition(hConsole, coord); // 核心 API
+}
+
+// 隐藏光标（让游戏画面更干净，不会有个白块一直闪）
+void HideCursor() {
+	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+	CONSOLE_CURSOR_INFO cursor_info = { 1, 20 }; // 第二个参数为0表示隐藏
+	cursor_info.bVisible = FALSE;
+	SetConsoleCursorInformation(hConsole, &cursor_info);
+}
 //遍历输出
 void traverse(char area_arr[][edgeX]) {
 	for (int i = 0; i < edgeY; i++) {
