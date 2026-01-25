@@ -41,8 +41,8 @@ void food(char area_arr[][edgeX]) {
 //move
 void body(char area_arr[][edgeX]) {
 	//初始位置
-	snake_body[0].x = edgeY / 2;
-	snake_body[0].y = edgeX / 2;
+	snake_body[length].x = edgeY / 2;
+	snake_body[length].y = edgeX / 2;
 	past_site.past_x = 0;
 	past_site.past_y = 0;
 	char direction = 's';
@@ -51,39 +51,42 @@ void body(char area_arr[][edgeX]) {
 			direction = _getch();
 		}
 		if (direction == 'W') {
-			past_site.past_x = snake_body[0].x;
-			past_site.past_y = snake_body[0].y;
+			past_site.past_x = snake_body[length].x;
+			past_site.past_y = snake_body[length].y;
 			area_arr[past_site.past_x][past_site.past_y] = ' ';
 			Sleep(100);
-			snake_body[0].x--;
+			snake_body[length].x--;
 		}
 		if (direction == 'A') {
-			past_site.past_x = snake_body[0].x;
-			past_site.past_y = snake_body[0].y;
+			past_site.past_x = snake_body[length].x;
+			past_site.past_y = snake_body[length].y;
 			area_arr[past_site.past_x][past_site.past_y] = ' ';
 			Sleep(100);
-			snake_body[0].y--;
+			snake_body[length].y--;
 		}
 		if (direction == 'S') {
-			past_site.past_x = snake_body[0].x;
-			past_site.past_y = snake_body[0].y;
+			past_site.past_x = snake_body[length].x;
+			past_site.past_y = snake_body[length].y;
 			area_arr[past_site.past_x][past_site.past_y] = ' ';
 			Sleep(100);
-			snake_body[0].x++;
+			snake_body[length].x++;
 		}
 		if (direction == 'D') {
-			past_site.past_x = snake_body[0].x;
-			past_site.past_y = snake_body[0].y;
+			past_site.past_x = snake_body[length].x;
+			past_site.past_y = snake_body[length].y;
 			area_arr[past_site.past_x][past_site.past_y] = ' ';
 			Sleep(100);
-			snake_body[0].y++;
+			snake_body[length].y++;
 		}
-		if()
-		area_arr[snake_body[0].x][snake_body[0].y] = 'O';
+		food(area_arr);
+		area_arr[snake_body[length].x][snake_body[length].y] = 'O';
+		if (snake_body[length].x == snake_food.food_x && snake_body[length].y == snake_food.food_y) {
+			length++;
+		}
 		system("cls");
 		
 		traverse(area_arr);
-		if (direction == 'Q' || snake_body[0].x == 0 || snake_body[0].x == edgeY || snake_body[0].y == 0 || snake_body[0].y == edgeX) {
+		if (direction == 'Q' || snake_body[length].x == 0 || snake_body[length].x == edgeY || snake_body[length].y == 0 || snake_body[0].y == edgeX) {
 			printf("游戏结束\n");
 			break;
 		}
