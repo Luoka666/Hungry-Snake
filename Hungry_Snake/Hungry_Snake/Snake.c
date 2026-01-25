@@ -1,9 +1,11 @@
-#include<stdio.h>
-#include <stdlib.h>
+ï»¿#include<stdio.h>
+#include <stdlib.h> // åŒ…å« rand å’Œ srand
 #include<windows.h>
 #include<conio.h>
+#include <time.h>   // åŒ…å« time å‡½æ•°
 #define edgeX 40
 #define edgeY 20
+
 typedef struct {
 	int x;
 	int y;
@@ -12,26 +14,15 @@ typedef struct {
 	int past_x;
 	int past_y;
 }P;
-
+typedef struct {
+	int food_x;
+	int food_y;
+}F;
 int length = 0;
 S snake_body[100];
 P past_site;
-void gotoxy(int x, int y) {
-	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE); // »ñÈ¡±ê×¼Êä³ö¾ä±ú
-	COORD coord;
-	coord.X = x;
-	coord.Y = y;
-	SetConsoleCursorPosition(hConsole, coord); // ºËĞÄ API
-}
-
-// Òş²Ø¹â±ê£¨ÈÃÓÎÏ·»­Ãæ¸ü¸É¾»£¬²»»áÓĞ¸ö°×¿éÒ»Ö±ÉÁ£©
-void HideCursor() {
-	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-	CONSOLE_CURSOR_INFO cursor_info = { 1, 20 }; // µÚ¶ş¸ö²ÎÊıÎª0±íÊ¾Òş²Ø
-	cursor_info.bVisible = FALSE;
-	SetConsoleCursorInformation(hConsole, &cursor_info);
-}
-//±éÀúÊä³ö
+F snake_food;
+//éå†è¾“å‡º
 void traverse(char area_arr[][edgeX]) {
 	for (int i = 0; i < edgeY; i++) {
 		for (int j = 0; j < edgeX; j++) {
@@ -40,9 +31,16 @@ void traverse(char area_arr[][edgeX]) {
 		printf("\n");
 	}
 }
+//é£Ÿç‰©ç”Ÿæˆ
+void food(char area_arr[][edgeX]) {
+	srand((unsigned int)time(NULL));
+	snake_food.food_x = (rand() % 38) + 1;
+	snake_food.food_y = (rand() % 18) + 1;
+	area_arr[snake_food.food_x][snake_food.food_y] = '*';
+}
 //move
 void body(char area_arr[][edgeX]) {
-	//³õÊ¼Î»ÖÃ
+	//åˆå§‹ä½ç½®
 	snake_body[0].x = edgeY / 2;
 	snake_body[0].y = edgeX / 2;
 	past_site.past_x = 0;
@@ -80,12 +78,13 @@ void body(char area_arr[][edgeX]) {
 			Sleep(100);
 			snake_body[0].y++;
 		}
-		area_arr[snake_body[0].x][snake_body[0].y] = '$';
+		if()
+		area_arr[snake_body[0].x][snake_body[0].y] = 'O';
 		system("cls");
 		
 		traverse(area_arr);
 		if (direction == 'Q' || snake_body[0].x == 0 || snake_body[0].x == edgeY || snake_body[0].y == 0 || snake_body[0].y == edgeX) {
-			printf("ÓÎÏ·½áÊø\n");
+			printf("æ¸¸æˆç»“æŸ\n");
 			break;
 		}
 		
@@ -95,11 +94,11 @@ void body(char area_arr[][edgeX]) {
 //movement area
 void area() {
 	char area_arr[edgeY][edgeX] = {0};
-	//¶¥Ç½
+	//é¡¶å¢™
 	for (int j = 0; j < edgeX; j++) {
 			area_arr[0][j] = '#';
 	}
-	//×óÓÒÇ½
+	//å·¦å³å¢™
 	for (int i = 1; i < edgeY; i++) {
 		for (int j = 0; j < edgeX; j++) {
 			if (j == 0 || j == edgeX - 1) {
@@ -109,7 +108,7 @@ void area() {
 			area_arr[i][j] = ' ';
 		}
 	}
-	//µ×Ç½
+	//åº•å¢™
 	for (int j = 1; j < edgeX - 1; j++) {
 		area_arr[edgeY - 1][j] = '#';
 	}
